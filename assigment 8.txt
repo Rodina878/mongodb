@@ -1,0 +1,147 @@
+1- db.createCollection("books", {
+    validator: {
+        $and: [
+            { title: { $type: "string" } },
+            { title: { $ne: "" } }
+        ]
+    }
+})
+
+2- db.authors.insertOne({
+    name: "Ali Hassan"
+})
+
+3- db.createCollection("logs", {
+    capped: true,
+    size: 2048
+})
+
+4- db.books.createIndex({
+    title: 1
+})
+
+5- db.books.insertOne({
+    title: "The Silent River",
+    author: "John Smith",
+    year: 2018
+})
+
+6- db.books.insertMany([
+    {
+        title: "Lost Kingdom",
+        author: "Emma Brown",
+        year: 2015
+    },
+    {
+        title: "Hidden Truth",
+        author: "David Wilson",
+        year: 2020
+    },
+    {
+        title: "Golden Sky",
+        author: "Sophia Clark",
+        year: 2022
+    }
+])
+
+7- db.logs.insertOne({
+    book_id: "BK1001",
+    action: "Borrowed"
+})
+
+8- db.books.updateOne(
+    { title: "Lost Kingdom" },
+    {
+        $set: {
+            year: 2017
+        }
+    }
+)
+
+9- db.books.find({
+    title: "Hidden Truth"
+})
+
+10- db.books.find({
+    year: {
+        $gte: 2010,
+        $lte: 2023
+    }
+})
+
+11- db.books.find({
+    genres: "Adventure"
+})
+
+12- db.books.find()
+.sort({ year: -1 })
+.skip(1)
+.limit(2)
+
+13- db.books.find({
+    year: {
+        $type: "int"
+    }
+})
+
+14- db.books.find({
+    genres: {
+        $nin: ["Romance", "Adventure"]
+    }
+})
+
+15- db.books.deleteMany({
+    year: {
+        $lt: 2015
+    }
+})
+
+16- db.books.aggregate([
+    {
+        $match: {
+            year: {
+                $gt: 2016
+            }
+        }
+    },
+    {
+        $sort: {
+            year: -1
+        }
+    }
+])
+
+17- db.books.aggregate([
+    {
+        $match: {
+            year: {
+                $gt: 2016
+            }
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            title: 1,
+            author: 1,
+            year: 1
+        }
+    }
+])
+
+18- db.books.aggregate([
+    {
+        $unwind: "$genres"
+    }
+])
+
+19- db.logs.aggregate([
+    {
+        $lookup: {
+            from: "books",
+            localField: "book_id",
+            foreignField: "_id",
+            as: "book_details"
+        }
+    }
+])
